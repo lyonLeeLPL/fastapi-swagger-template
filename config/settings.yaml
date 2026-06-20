@@ -1,0 +1,45 @@
+# FastAPI Generic Backend - 主配置文件
+# ======================================
+
+app:
+  name: "FastAPI Generic Backend"
+  version: "0.1.0"
+  description: "A generic FastAPI backend template with Polars, Swagger, YAML settings, colorful logs and external project integration."
+  env: "dev"
+  debug: true
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+
+log:
+  level: "INFO"
+  log_dir: "logs"
+  console_color: true
+  file_enabled: true
+  file_rotation: "20 MB"
+  file_retention: "14 days"
+
+database:
+  enabled: true
+  type: "postgresql"
+  use_external_pgsql_util: true
+  host: "localhost"
+  port: 5432
+  username: "postgres"
+  password: "postgres"
+  database: "fastapi_generic_backend"
+
+external_projects:
+  market_metrics_lite:
+    enabled: true
+    project_root: "C:/PycharmProjects/Market_Metrics_Lite"
+    mml_src_path: "C:/PycharmProjects/Market_Metrics_Lite/mml_src"
+    pgsql_util_file: "C:/PycharmProjects/Market_Metrics_Lite/mml_src/database/utils/PGSQL_Util.py"
+    import_module: "database.utils.PGSQL_Util"
+    fail_fast: true
+
+polars:
+  demo_enabled: true
+  default_date_format: "%Y-%m-%d"

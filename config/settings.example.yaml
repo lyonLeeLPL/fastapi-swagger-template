@@ -1,0 +1,48 @@
+# FastAPI Generic Backend - 示例配置文件
+# ==========================================
+# 使用说明：复制本文件为 settings.yaml 并根据实际环境修改。
+# Windows 路径建议使用 / 分隔符，避免反斜杠转义问题。
+
+app:
+  name: "FastAPI Generic Backend"
+  version: "0.1.0"
+  description: "A generic FastAPI backend template with Polars, Swagger, YAML settings, colorful logs and external project integration."
+  env: "dev"   # dev / staging / prod
+  debug: true
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true   # 开发环境开启热重载
+
+log:
+  level: "INFO"           # DEBUG / INFO / WARNING / ERROR / CRITICAL
+  log_dir: "logs"         # 日志文件目录（相对于项目根目录）
+  console_color: true     # 控制台彩色输出
+  file_enabled: true      # 是否启用文件日志
+  file_rotation: "20 MB"  # 单个日志文件最大大小
+  file_retention: "14 days"  # 日志保留时长
+
+database:
+  enabled: true
+  type: "postgresql"
+  use_external_pgsql_util: true   # 是否使用 Market_Metrics_Lite 的 PGSQL_Util
+  host: "localhost"
+  port: 5432
+  username: "postgres"
+  password: "postgres"   # ⚠️ 生产环境请通过环境变量 DB_PASSWORD 覆盖
+  database: "fastapi_generic_backend"
+
+external_projects:
+  market_metrics_lite:
+    enabled: true
+    # 注意：Windows 路径使用 / 分隔符
+    project_root: "C:/PycharmProjects/Market_Metrics_Lite"
+    mml_src_path: "C:/PycharmProjects/Market_Metrics_Lite/mml_src"
+    pgsql_util_file: "C:/PycharmProjects/Market_Metrics_Lite/mml_src/database/utils/PGSQL_Util.py"
+    import_module: "database.utils.PGSQL_Util"
+    fail_fast: true   # true: 导入失败则终止启动；false: 允许降级
+
+polars:
+  demo_enabled: true
+  default_date_format: "%Y-%m-%d"
